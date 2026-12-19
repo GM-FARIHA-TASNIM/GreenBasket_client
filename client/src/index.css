@@ -47,3 +47,13 @@ img {
   background: #d5ef8b;
   color: #17652a;
 }
+/* Hero Slider Height */
+.hero-slider-height {
+  min-height: 500px;
+}
+
+@media (min-width: 1024px) {
+  .hero-slider-height {
+    min-height: 590px;
+  }
+}
