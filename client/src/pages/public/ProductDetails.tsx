@@ -7,8 +7,11 @@ import {
   ShoppingCart,
   CheckCircle,
 } from "lucide-react";
+import { useCart } from "../../context/CartContext";
+import toast from "react-hot-toast";
+import type { Product } from "../../data/products";
 
-const products = [
+const products: Product[] = [
   {
     id: 1,
     name: "Fresh Red Apples",
@@ -105,6 +108,8 @@ const ProductDetails = () => {
   const { id } = useParams();
   const [quantity, setQuantity] = useState(1);
 
+  const { addToCart } = useCart();
+
   const product = products.find((item) => item.id === Number(id));
 
   if (!product) {
@@ -113,9 +118,11 @@ const ProductDetails = () => {
         <h1 className="font-heading text-4xl font-bold text-brand-dark">
           Product Not Found
         </h1>
+
         <p className="mt-3 text-gray-500">
           Sorry, this product is not available.
         </p>
+
         <Link
           to="/shop"
           className="mt-6 rounded-xl bg-brand px-6 py-3 font-semibold text-white hover:bg-brand-dark"
@@ -125,6 +132,11 @@ const ProductDetails = () => {
       </section>
     );
   }
+
+  const handleAddToCart = () => {
+    addToCart(product, quantity);
+    toast.success(`${product.name} added to cart!`);
+  };
 
   return (
     <div className="min-h-screen bg-gray-50 px-6 py-12">
@@ -142,7 +154,7 @@ const ProductDetails = () => {
             <img
               src={product.image}
               alt={product.name}
-              className="h-full min-h-72 max-height: 500px w-full object-cover"
+              className="h-96 w-full rounded-2xl object-cover"
             />
           </div>
 
@@ -179,6 +191,7 @@ const ProductDetails = () => {
               <h2 className="font-heading text-lg font-bold text-brand-dark">
                 Product Description
               </h2>
+
               <p className="mt-3 leading-7 text-gray-600">
                 {product.description}
               </p>
@@ -186,6 +199,7 @@ const ProductDetails = () => {
 
             <div className="mt-6 flex items-center gap-2 text-sm font-medium text-green-700">
               <CheckCircle size={18} />
+
               {product.stock > 0
                 ? `${product.stock} items available in stock`
                 : "Currently out of stock"}
@@ -232,6 +246,7 @@ const ProductDetails = () => {
             <div className="mt-7 rounded-xl bg-brand-light p-4">
               <div className="flex items-center justify-between">
                 <span className="font-semibold text-gray-600">Total Price</span>
+
                 <span className="text-2xl font-extrabold text-brand-dark">
                   ৳{product.price * quantity}
                 </span>
@@ -240,9 +255,9 @@ const ProductDetails = () => {
 
             <button
               type="button"
-              disabled
-              className="mt-7 flex w-full items-center justify-center gap-3 rounded-xl bg-brand px-6 py-4 font-bold text-white opacity-60"
-              title="Cart functionality will be added in the next step"
+              onClick={handleAddToCart}
+              disabled={product.stock <= 0}
+              className="mt-7 flex w-full items-center justify-center gap-3 rounded-xl bg-brand px-6 py-4 font-bold text-white transition hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-50"
             >
               <ShoppingCart size={20} />
               Add to Cart
