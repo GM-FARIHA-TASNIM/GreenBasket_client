@@ -17,6 +17,10 @@ import MyOrders from "./pages/customer/MyOrders";
 import OrderDetails from "./pages/customer/OrderDetails";
 import CustomerProfile from "./pages/customer/CustomerProfile";
 
+import GroceryAssistant from "./pages/public/GroceryAssistant";
+import AdminDashboard from "./pages/admin/AdminDashboard";
+import StoreManagerDashboard from "./pages/manager/StoreManagerDashboard";
+
 function App() {
   return (
     <Routes>
@@ -36,6 +40,10 @@ function App() {
           <Route path="orders" element={<MyOrders />} />
           <Route path="orders/:id" element={<OrderDetails />} />
           <Route path="profile" element={<CustomerProfile />} />
+
+          <Route path="/ai-assistant" element={<GroceryAssistant />} />
+          <Route path="/admin" element={<AdminDashboard />} />
+          <Route path="/manager" element={<StoreManagerDashboard />} />
         </Route>
       </Route>
     </Routes>
